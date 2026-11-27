@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포포의 마음색 일기</title>
+<meta name="description" content="그림책 《포포의 마음색 일기》 움직이는 그림책 영상">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a href="../"><img class="logo" src="../assets/logo.png" alt="마음그림 AI 처음 화면"></a>
+      <span class="chip">그림 애니메이션 체험</span>
+    </div>
+    <h1>《포포의 마음색 일기》<br>움직이는 그림책</h1>
+    <p class="lead">토끼 포포와 다람쥐 다람이, 벌새 루미의 가을 이야기예요. 아이와 함께 소리를 켜고 봐 주세요.</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="player">
+    <video id="v" controls playsinline preload="metadata" poster="../book/poster.jpg"></video>
+  </div>
+  <p class="note" id="vmsg" hidden>영상을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.</p>
+
+  <div class="ask">
+    <b>다 보고 나서 물어봐 주세요</b>
+    “오늘 네 마음은 무슨 색이야?” 아이가 고른 색과 그 까닭을 그대로 들어 주세요.
+  </div>
+
+  <a class="door" href="../app/">
+    <span class="ic c1"><img src="../assets/lumi.png" alt=""></span>
+    <span><b>루미·토리와 이어서 이야기하기</b><small>체험 화면에서 마음색을 고르고 그림을 남겨요.</small></span>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
+  <a class="door" href="../books/">
+    <span class="ic c3" aria-hidden="true">📚</span>
+    <span><b>마음별 추천 그림책</b><small>함께 읽기 좋은 다른 그림책도 만나 보세요.</small></span>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
+
+  <section class="card">
+    <h2>이 영상은</h2>
+    <dl class="kv">
+      <dt>길이</dt><dd>3분 54초</dd>
+      <dt>그림</dt><dd>그림책 그림과, 그림책 그림을 바탕으로 같은 화풍으로 새로 그린 장면</dd>
+      <dt>움직임</dt><dd>그림에 AI 영상 생성으로 움직임을 넣었어요</dd>
+      <dt>낭독</dt><dd>AI 음성(타입캐스트)</dd>
+    </dl>
+  </section>
+</main>
+<footer><div class="wrap">마음그림 AI 시제품 · 2026 모두의 창업 · <a href="../">처음 화면</a></div></footer>
+<script>
+(function () {
+  var v = document.getElementById("v"), src = "video/popo.m3u8";
+  function fail() { document.getElementById("vmsg").hidden = false; }
+  if (v.canPlayType("application/vnd.apple.mpegurl")) { v.src = src; v.addEventListener("error", fail); return; }
+  var s = document.createElement("script");
+  s.src = "https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.8/hls.min.js";
+  s.onload = function () {
+    if (window.Hls && Hls.isSupported()) { var h = new Hls(); h.loadSource(src); h.attachMedia(v); h.on(Hls.Events.ERROR, function (e, d) { if (d.fatal) fail(); }); }
+    else fail();
+  };
+  s.onerror = fail;
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
